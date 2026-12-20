@@ -25,31 +25,31 @@
       <div class="hero-text">
 
         <h1>Stability Bot MK1</h1>
-
+        <h3>Submitted to <a href="https://forge.hackclub.com/projects/1580" target="_blank">the forge</a></h3>
         <p>
           A self-balancing two-wheeled robot exploring embedded control systems,
           sensor fusion, real-time firmware architecture, and custom robotics
           hardware. The project combines mechanical design, electronics, and
-          closed-loop control into a fully autonomous balancing platform. An
-          inverted pendulum currently stabilized with PID, and being built up
-          toward full 4-state LQR control (θ, θ̇, x, ẋ) on a custom PCB.
+          closed-loop control into a fully autonomous balancing platform with the intesntion
+          to be controlled by full 4-state LQR control (θ, θ̇, x, ẋ) on a custom PCB.
         </p>
 
         <p><strong>Project start:</strong> June 2026</p>
-        <p><strong>Status:</strong> Custom PCBs ordered — LQR control in development</p>
+        <p><strong>Status:</strong> Complete; Potential future updates</p>
 
         <div class="tags">
           <div class="tag">ESP32</div>
           <div class="tag">Robotics</div>
           <div class="tag">FreeRTOS</div>
-          <div class="tag">PID / LQR Control</div>
+          <div class="tag">LQR Control</div>
           <div class="tag">PCB Design</div>
           <div class="tag">Embedded C</div>
           <div class="tag">3D Printing</div>
         </div>
 
         <div class="hero-buttons">
-          <a href="https://github.com/SohumNigam/StabilityBot_MK1" class="btn btn-primary" target="_blank">GitHub Repository</a>
+          <a href="#Demo" class="btn btn-primary" target="_blank">Demo Video</a>
+          <a href="https://github.com/SohumNigam/StabilityBot_MK1" class="btn" target="_blank">GitHub Repository</a>
         </div>
 
       </div>
@@ -75,14 +75,14 @@
         <p>
           Stability Bot MK1 is a two-wheeled self-balancing robot designed to
           balance itself using closed-loop control. The robot continuously
-          measures body orientation using an inertial measurement unit (IMU)
+          measures body orientation using an inertial measurement unit (IMU) and position using Contactless magnetic wheel encoders,
           and dynamically adjusts motor output to maintain balance.
         </p>
 
         <p>
-          The project was started to go past a standard "balance a robot with
+          The project was started because I wanted to go beyond a standard "balance a robot with
           a PID loop" build, and to go deep on state-space control theory,
-          embedded firmware, and PCB design at the same time. The end goal is
+          embedded firmware, and PCB design at the same time. The end result is
           a robot that balances using a full 4-state LQR controller on
           hardware designed from scratch, with wheel encoders added to make
           full state feedback possible.
@@ -114,11 +114,16 @@
         <div class="card">
           <h3>Advanced Control Algorithms</h3>
           <p>
-            The current prototype uses a PID control loop to validate hardware
+            The original prototype used a PID control loop to validate hardware
             and firmware architecture. With wheel encoders now designed into
-            the final PCB, development has moved into full 4-state LQR
-            control, with a Kalman filter planned for sensor fusion once
-            encoder hardware is integrated.
+            the final PCB, full 4-state LQR
+            control was implemented.
+          </p>
+          <p>
+          <a href="https://github.com/SohumNigam/StabilityBot_MK1/blob/main/docs/LQR.md" target="_blank">LQR Write-up</a>
+          </p>
+          <p>
+          <a href="https://underactuated.mit.edu/lqr.html" target="_blank">MIT Underactuated Robotics — LQR</a>
           </p>
         </div>
 
@@ -150,7 +155,7 @@
       <div class="card">
 
         <p>
-          The current prototype uses readily available components to validate
+          The original prototype used readily available components to validate
           balancing performance before moving to a fully integrated PCB. The
           final board consolidates the parts below onto custom hardware, with
           wheel encoders added specifically to enable full-state LQR feedback.
@@ -160,7 +165,7 @@
           <thead>
             <tr>
               <th>Subsystem</th>
-              <th>Current Prototype</th>
+              <th>Original Prototype</th>
               <th>Final PCB</th>
             </tr>
           </thead>
@@ -194,7 +199,7 @@
             <tr>
               <td>Motors</td>
               <td>TT Yellow Gear Motors</td>
-              <td>DC gear motors w/ integrated wheels</td>
+              <td>TT Yellow Gear Motors</td>
             </tr>
 
             <tr>
@@ -251,9 +256,10 @@
           <div class="card">
                       <h3>V2</h3>
                       <p>
-                        V2 is being designed in parallel with the final PCB,
-                        without having the physical motors, encoders, or
-                        battery on hand yet. Part dimensions were sourced
+                        Once part selection was finalized,
+                        V2 was designed in parallel with the final PCB.
+                        Without having the physical motors, encoders, or
+                        battery on hand yet, part dimensions were sourced
                         from datasheets and vendor listings instead.
                       </p>
 
@@ -270,6 +276,12 @@
                           alt="CAD Render V2"
                           class="project-image cad"
                         >
+
+                      <p>
+                        After assembly and testing, it was found the the V2 chassis would benifit from moving the encoders closer to the motors
+                        to increase signal strengh and reduce noise. This will be adressed in the next interation along with minor adjustment
+                        to clean up the wiring and improve the overall form factor.
+                      </p>  
           </div>
         </div>
 
@@ -294,7 +306,7 @@
             FreeRTOS tasks separate sensor acquisition, state estimation,
             motor control, and a web interface task for logging and remote
             tuning. This architecture improves maintainability while ensuring
-            deterministic timing for balancing operations.
+            deterministic, high priority timing for balancing operations.
           </p>
         </div>
 
@@ -302,10 +314,8 @@
           <h3>Control Loop</h3>
 
           <p>
-            The balancing controller currently uses PID feedback derived
-            from IMU orientation estimates, combined with a complementary
-            filter for angle smoothing. LQR calculations will be added once
-            encoder data is available for full state feedback.
+            The balancing controller currently originally used PID feedback for earle hardware validation.
+            The final version uses LQR calculations derived from a linearized state-space model of the robot. The controller runs at a fixed frequency, with the IMU and encoder data fused to estimate the full pendulum state in real time.
           </p>
         </div>
 
@@ -325,7 +335,7 @@
       <div class="card">
 
         <p>
-          The current prototype uses PID purely to validate the hardware and
+          The original prototype used PID purely to validate the hardware and
           firmware architecture (it was never the end goal). The long-term
           controller is a Linear Quadratic Regulator (LQR) operating on the
           full pendulum state: tilt angle, tilt rate, wheel position, and
@@ -336,11 +346,16 @@
 
         <p>
           Getting to LQR meant working through the state-space model of the
-          robot, deriving the linearized system dynamics around the upright
-          equilibrium, and simulating controller gains before ever touching
-          hardware. This work is documented in a dedicated write-up in the
+          robot and deriving the linearized system dynamics around the upright
+          equilibrium. This work is documented in the projects devlog as well as a dedicated write-up in the
           project repository, and draws heavily on MIT's underactuated
           robotics course materials on LQR theory.
+        </p>
+        <p>
+          <a href="https://github.com/SohumNigam/StabilityBot_MK1/blob/main/JOURNAL.md" target="_blank">Devlog</a>
+        </p>
+        <p>
+          <a href="https://github.com/SohumNigam/StabilityBot_MK1/blob/main/docs/LQR.md" target="_blank">LQR Write-up</a>
         </p>
 
         <p>
@@ -364,19 +379,22 @@
 
       <div class="card">
 
-        <h3>Live Telemetry & Tuning Dashboard</h3>
+        <h3>Live Telemetry & Debugging Dashboard</h3>
 
         <p>
           A browser-based dashboard runs directly off the ESP32 in SoftAP
-          mode, streaming pitch, motor output, and PID telemetry over
-          WebSockets. It also exposes live PID tuning sliders, which turned
-          out to be essential for making sense of the noisy-IMU and signal
-          dropout issues below — pulling data onto a phone or laptop in real
-          time was far faster than iterating on serial prints alone.
+          mode, streaming pitch, motor output, and LQR state variables in real time. 
+          The inteface also allows for remote tuning of the target angle to hone in on the robot's natural equilibrium.
         </p>
 
+        <img
+            src="../assets/Images/StabilityBot_WebInterface.png"
+            alt="Web Interface"
+            class="diagram-image"
+        >
+
         <p>
-          The interface is intentionally minimal: its job is to make tuning
+          The interface is intentionally minimal and made using AI: its job is to make tuning
           and debugging faster during development, not to be a polished
           product UI.
         </p>
@@ -397,21 +415,12 @@
       <div class="card">
 
         <p>
-          Development started with individual subsystem test boards (MCU,
-          motor driver, encoders) so problems could be isolated before
+          Development started with individual subsystem (MCU,
+          motor driver, encoders, IMU) all on separate test boards so problems could be isolated before
           combining anything. Those subsystems were later merged into a
-          single schematic, which required resolving several pin conflicts
-          between the motor driver and IMU interfaces.
+          single schematic, which went very smoothly, thanks to the system isolation in the early stages.
         </p>
-
-        <p>
-          The final board consolidates sensing, motor control, power
-          distribution, and debugging interfaces into one compact assembly.
-          A separate board handles the AS5600 magnetic wheel encoders needed
-          for LQR. After multiple rounds of review, both boards were finalized
-          and ordered — the main board in black and the encoder board in red.
-        </p>
-
+        
         <div class="image-container">
           <img
             src="../assets/Images/StabilityBot_PCB.png"
@@ -419,6 +428,14 @@
             class="diagram-image"
           >
         </div>
+        <p>
+          The final board consolidates sensing, motor control, power
+          distribution, and debugging interfaces into one compact assembly.
+          A separate board handles the AS5600 magnetic wheel encoders needed
+          for LQR. After multiple rounds of review, both boards were finalized
+          and ordered. The main board in black and the encoder board in red.
+        </p>
+
 
       </div>
 
@@ -450,7 +467,7 @@
           <p>
             Twisting signal wires with ground and tuning the complementary
             filter reduced high-frequency noise and smoothed motion
-            considerably, though dropouts persisted on the breadboard setup —
+            considerably, though dropouts persisted on the breadboard setup
             which was the main motivation for moving to a custom PCB.
           </p>
 
@@ -489,16 +506,16 @@
             separate issues: <br>
             1. Watchdog timer resets caused by blocking code in the main
             loop, resolved by optimizing the control loop and adding a small
-            delay — this alone significantly reduced dropouts and made tuning
+            delay. This alone significantly reduced dropouts and made tuning
             noticeably easier. <br>
-            2. Unstable physical connections to the IMU, which will be fully
+            2. Unstable physical connections to the IMU, which was fully
             resolved with the custom PCB and improved mounting.
           </p>
 
           <p>
             See below an example of the signal dropout issue, where the IMU
             readings freeze during movement, causing the robot to lose
-            balance.
+            balance and then "regain coniousness" far too late to recover.
           </p>
 
           <div class="image-container">
@@ -516,10 +533,10 @@
           <p>
             While bringing up the BMI320 breakout for the upgraded IMU, the
             chip failed to respond on the bus at all. The root cause turned
-            out to be a disconnected VDDIO pin, which prevented the chip from
+            out to be a disconnected VDDIO pin in the schematic, which prevented the chip from
             powering up correctly. Once that was wired, bring-up and driver
-            development finished quickly — the BMI320 driver is now complete
-            and functioning.
+            development finished quickly. The BMI320 driver is now complete
+            and functioning on the final PCB.
           </p>
         </div>
 
@@ -668,17 +685,15 @@
     <div class="container">
 
       <div class="section-title">
-        <h2>Testing Videos</h2>
+        <h2>Prototype Testing Videos</h2>
       </div>
 
       <div class="card">
 
         <p>
           An initial demo video shows the early prototype balancing under PID
-          control — used to validate the hardware setup and learn the basics
-          of the control theory before moving to LQR. LQR testing hasn't
-          started yet, so those videos will be added once the final PCB is
-          assembled.
+          control. This was used to validate the hardware setup and learn the basics
+          of the control theory before moving to LQR.
         </p>
 
         <div class="image-container">
@@ -692,6 +707,42 @@
 
       </div>
 
+
+      
+    </div>
+  </section>
+  
+
+
+
+  <section>
+    <div class="container">
+
+      <div class="section-title" id="Demo">
+        <h2>Final Demo Video</h2>
+      </div>
+
+        <div class="card">
+
+    <p>
+      Below is a video of the final robot balancing with proper 4-state LQR control. The robot is able to maintain balance and recover from small disturbances, demonstrating the effectiveness of the LQR controller and the integrated hardware design.
+      One obvious issue is the slow oscillation around the target position and steady drift in the yaw axis, which is likley due
+      to the slight differences in the two motors and can be fixed by adding a 5th state to the LQR controller that accounts for positional discrepancies between the two wheels.
+    </p>
+
+    <div class="image-container">
+      <video
+        class="diagram-image"
+        src="../assets/Videos/StabilityBot_LQR_Demo.mp4"
+        controls
+        style="width:100%; max-width:800px;">
+      </video>
+    </div>
+
+  </div>
+
+
+      
     </div>
   </section>
 
@@ -706,12 +757,10 @@
       <div class="card">
 
         <ul>
-          <li>Assemble main and encoder PCBs once boards arrive</li>
-          <li>Bring up AS5600 encoders and validate wheel position/velocity feedback</li>
-          <li>Implement and tune 4-state LQR control on hardware</li>
-          <li>Kalman filter for IMU + encoder sensor fusion</li>
-          <li>Finish V2 chassis to house the finished PCB, motors, and battery</li>
-          <li>Record and publish LQR testing videos</li>
+          <li>Add 5th state to LQR controller for positional discrepancies</li>
+          <li>Design the V2 chassis to move encoders closer to motors</li>
+          <li>Design chassis and PCB with improved wiring considerations</li>
+          <li>Implement a remote control system to allow manual operation VIA the web interface</li>
         </ul>
 
       </div>
@@ -731,6 +780,7 @@
 
         <div class="resource-links">
           <a href="https://github.com/SohumNigam/StabilityBot_MK1" target="_blank">GitHub Repository</a>
+          <a href="https://github.com/SohumNigam/StabilityBot_MK1/blob/main/JOURNAL.md" target="_blank">Devlog</a>
           <a href="https://github.com/SohumNigam/StabilityBot_MK1/blob/main/BOM.csv" target="_blank">Full Bill of Materials</a>
           <a href="https://github.com/SohumNigam/StabilityBot_MK1/blob/main/docs/LQR.md" target="_blank">LQR Write-up</a>
           <a href="https://underactuated.mit.edu/lqr.html" target="_blank">MIT Underactuated Robotics — LQR</a>
