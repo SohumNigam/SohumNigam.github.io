@@ -2,304 +2,299 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ESP32-CAM Object Tracking — Sohum Nigam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32-CAM Object Tracking - Sohum Nigam</title>
+  <meta name="description" content="Computer vision on a $10 microcontroller: an ESP32-CAM object tracking system with no AI and no offloading." />
   <link rel="stylesheet" href="../assets/CSS/projects.css">
 </head>
 
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAV -->
-  <nav class="project-nav">
-    <a href="../index.html">← Home</a>
+  <nav class="project-nav" aria-label="Project navigation">
+    <a href="../index.html">Home</a>
     <a href="../index.html#projects">Projects</a>
-    <span class="divider">|</span>
     <span class="title">ESP32-CAM Object Tracking</span>
   </nav>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="container hero-content">
+  <main id="main">
 
-      <div class="hero-text">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container hero-content">
 
-        <h1>ESP32-CAM Object Tracking</h1>
+        <div class="hero-text">
+          <h1>ESP32-CAM Object Tracking</h1>
+          <p class="hero-subtitle">Computer vision on a $10 microcontroller, with no AI and no offloading.</p>
 
-        <p>
-          Lightweight embedded computer vision system built on ESP32-CAM using
-          FreeRTOS and custom image processing for object segmentation built
-          to answer: How much CV capability can fit on a $10 microcontroller?
-        </p>
-
-        <p><strong>Project start:</strong> Dec 30, 2025</p>
-        <p><strong>Status:</strong> Complete — potential future updates</p>
-
-        <div class="tags">
-          <div class="tag">ESP32</div>
-          <div class="tag">Computer Vision</div>
-          <div class="tag">Embedded C</div>
-          <div class="tag">FreeRTOS</div>
-          <div class="tag">Real-Time Processing</div>
-          <div class="tag">WiFi Streaming</div>
+          <div class="hero-buttons">
+            <a href="https://github.com/SohumNigam/ELEGOO-ESP32-Camera" class="btn btn-primary">GitHub repository</a>
+          </div>
         </div>
 
-        <div class="hero-buttons">
-          <a href="https://github.com/SohumNigam/ELEGOO-ESP32-Camera" class="btn btn-primary">GitHub Repository</a>
+        <div class="hero-image">
+          <img src="../assets/Images/ESP32_CAM_Hero.jpg" alt="The ESP32-CAM module used for object tracking">
         </div>
 
       </div>
+    </header>
 
-      <div class="hero-image">
-        <img src="../assets/Images/ESP32_CAM_Hero.jpg" alt="ESP32-CAM Object Tracking">
+    <!-- FACTS -->
+    <div class="facts">
+      <div class="container">
+
+        <dl>
+          <div>
+            <dt>Started</dt>
+            <dd>Dec 30, 2025</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Complete, with possible future updates</dd>
+          </div>
+          <div>
+            <dt>Sensor</dt>
+            <dd>OV2640</dd>
+          </div>
+          <div>
+            <dt>Frame format</dt>
+            <dd>160 × 120 grayscale</dd>
+          </div>
+        </dl>
+
+        <ul class="tags" aria-label="Topics">
+          <li class="tag">ESP32</li>
+          <li class="tag">Computer vision</li>
+          <li class="tag">Embedded C</li>
+          <li class="tag">FreeRTOS</li>
+          <li class="tag">Real-time processing</li>
+          <li class="tag">WiFi streaming</li>
+        </ul>
+
       </div>
-
     </div>
-  </header>
 
-  <!-- OVERVIEW -->
-  <section>
-    <div class="container">
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <div class="container">
 
-      <div class="section-title">
-        <h2>Project Overview</h2>
-      </div>
+        <div class="split">
 
-      <div class="card">
+          <div class="section-title">
+            <h2>Project overview</h2>
+          </div>
 
-        <p>
-          This project explores lightweight computer vision on the ESP32-CAM MCU,
-          a platform with severe memory and compute constraints compared to any
-          conventional CV setup. Frames are processed directly on-device using sobel
-          edge detection and binary segmentation, with no offloading to a host machine.
-        </p>
+          <div class="prose">
+            <p>
+              This project set out to explore the functional limits of a simple ESP32 camera
+              module doing real-time computer vision and streaming, entirely onboard. The guiding
+              question was how much CV capability fits on a $10 microcontroller.
+            </p>
 
-        <p>
-          The core question driving the project: could a $10 microcontroller
-          meaningfully detect and track objects in real time? The answer required
-          careful tradeoffs across resolution, algorithm complexity, and RTOS task design.
-        </p>
+            <p>
+              That means no offloading, no external acceleration hardware, and no AI. Everything
+              is algorithmic, which shows how much computer vision is possible in efficient,
+              low-cost systems.
+            </p>
 
-        <div class="image-container">
+            <p>
+              The system runs a custom computer vision pipeline that flags objects in frame.
+              The <a href="#system-architecture">system architecture</a> section below covers
+              the details.
+            </p>
+          </div>
+
+        </div>
+
+        <figure>
           <img
             src="../assets/Images/ESP32_Camera_Overview.png"
-            alt="Computer Vision Overview Diagram"
+            alt="Overview diagram of the computer vision system"
             class="diagram-image"
           >
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- SYSTEM ARCHITECTURE -->
+    <section id="system-architecture">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>System architecture</h2>
+        </div>
+
+        <div class="accordion">
+
+          <details class="accordion-item" open>
+            <summary class="summary">Hardware</summary>
+            <div class="accordion-content">
+              <p>
+                The ESP32-CAM was harvested from an ELEGOO car kit and uses an OV2640 sensor.
+                Frames are captured in grayscale at QQVGA (160 × 120) for efficiency.
+              </p>
+              <p>
+                PSRAM is used for buffering, while SRAM handles processing tasks.
+              </p>
+            </div>
+          </details>
+
+          <details class="accordion-item" open>
+            <summary class="summary">Computer vision pipeline</summary>
+            <div class="accordion-content">
+              <p>
+                The pipeline uses a lightweight Sobel-style edge detection kernel optimized for
+                embedded execution, avoiding the floating-point overhead of standard
+                implementations. Edge pixels are thresholded into a binary map, which feeds
+                object segmentation and centroid tracking.
+              </p>
+
+              <figure>
+                <img
+                  src="../assets/Images/ESP32_CAM_Pipeline.png"
+                  alt="Diagram of the computer vision pipeline, from capture to centroid tracking"
+                  class="diagram-image"
+                >
+              </figure>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="summary">Real-time processing optimizations</summary>
+            <div class="accordion-content">
+              <div class="topics">
+
+                <div>
+                  <h4>Task scheduling</h4>
+                  <p>
+                    Separate CPU cores handle frame acquisition, buffering, and processing through
+                    FreeRTOS task pinning. This minimizes CPU overload and avoids pipeline stalls
+                    between the capture and analysis stages.
+                  </p>
+                </div>
+
+                <div>
+                  <h4>Memory optimization</h4>
+                  <p>
+                    Grayscale-only, low-resolution frames cut the per-frame memory footprint
+                    significantly. That was critical for keeping processing within PSRAM and SRAM
+                    limits while maintaining a usable frame rate and extensive CV operations.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="summary">WiFi streaming</summary>
+            <div class="accordion-content">
+              <p>
+                Processed frames are streamed over WiFi to a Python server on a host PC, using the
+                ESP32's built-in WiFi. This allowed real-time visual debugging without adding
+                display hardware to the constrained embedded platform.
+              </p>
+              <p>
+                Streaming should be disabled for maximum image processing speed.
+              </p>
+
+              <figure class="narrow">
+                <img
+                  src="../assets/Images/ESP32_CAM_WebView.png"
+                  alt="A 160 × 120 frame received by the PC web server"
+                  class="diagram-image"
+                >
+                <figcaption>A 160 × 120 frame received on the PC web server.</figcaption>
+              </figure>
+            </div>
+          </details>
+
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- DEBUGGING -->
+    <section id="debugging">
+      <div class="container">
 
-  <!-- SYSTEM ARCHITECTURE -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>System Architecture</h2>
-      </div>
-
-      <div class="grid-2">
-
-        <div class="card">
-          <h3>Hardware</h3>
-          <p>
-            ESP32-CAM with OV3660 image sensor. Frames are captured in grayscale
-            QQVGA (160x120) for processing efficiency. PSRAM is used for frame
-            buffering while SRAM handles active processing tasks.
-          </p>
+        <div class="section-title">
+          <h2>Debugging and challenges</h2>
         </div>
 
-        <div class="card">
-          <h3>Firmware</h3>
-          <p>
-            FreeRTOS tasks are split between image capture and image processing
-            using queues for inter-task communication. This separation prevents
-            blocking and keeps frame capture consistent regardless of processing load.
-          </p>
+        <ul class="ledger">
+
+          <li>
+            <div>
+              <h3>Object centroid accuracy</h3>
+              <p class="status">Resolved</p>
+            </div>
+            <p>
+              Initial centroid calculations were significantly inaccurate because gaps in the
+              edge detection output fragmented the contours. A systematic review and parameter
+              tuning of the image processing pipeline fixed it.
+            </p>
+          </li>
+
+          <li>
+            <div>
+              <h3>Edge detection sensitivity</h3>
+              <p class="status is-open">Open problem</p>
+            </div>
+            <p>
+              Threshold tuning proved difficult because of lighting variation and sensor noise.
+              The issue is minimized in constant-brightness environments but remains open.
+              Adaptive thresholding is a planned improvement.
+            </p>
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section id="performance">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Performance summary</h2>
         </div>
 
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CV PIPELINE -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Computer Vision Pipeline</h2>
-      </div>
-
-      <div class="card">
-
-        <p>
-          The CV pipeline uses a lightweight Sobel-style edge detection kernel
-          optimized for embedded execution, avoiding the floating-point overhead
-          of standard implementations. Edge pixels are thresholded into a binary
-          map which feeds into object segmentation and centroid tracking.
-        </p>
-
-        <div class="image-container">
-          <img
-            src="../assets/Images/ESP32_CAM_Pipeline.png"
-            alt="Computer Vision Pipeline Diagram"
-            class="diagram-image"
-          >
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- REAL TIME -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Real-Time Processing Optimizations</h2>
-      </div>
-
-      <div class="grid-2">
-
-        <div class="card">
-          <h3>Task Scheduling</h3>
-          <p>
-            Separate CPU cores handle frame acquisition, buffering, and processing
-            using FreeRTOS task pinning, minimizing CPU overload and avoiding
-            pipeline stalls between capture and analysis stages.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Memory Optimization</h3>
-          <p>
-            Grayscale-only, low-resolution image formats reduce per-frame memory
-            footprint significantly. This was critical to keep processing within
-            PSRAM and SRAM constraints while maintaining a usable frame rate.
-          </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Resolution</td><td>160 × 120 (QQVGA)</td></tr>
+              <tr><td>Pixel format</td><td>Grayscale</td></tr>
+              <tr><td>Processing method</td><td>Sobel edge detection + segmentation</td></tr>
+              <tr><td>RTOS</td><td>FreeRTOS (dual-core task split)</td></tr>
+              <tr><td>Streaming</td><td>WiFi to Python host server</td></tr>
+              <tr><td>Frame rate</td><td>Not yet measured</td></tr>
+            </tbody>
+          </table>
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- FUTURE -->
+    <section id="planned-improvements">
+      <div class="container">
 
-  <!-- WIFI -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>WiFi Streaming</h2>
-      </div>
-
-      <div class="card">
-        
-        <p>
-        Recieved 160x120 frame on PC webserver:
-        </p>
-
-        <div class="image-container">
-          <img
-            src="../assets/Images/ESP32_CAM_WebView.png"
-            alt="Computer Vision Pipeline Diagram"
-            class="diagram-image"
-          >
+        <div class="section-title">
+          <h2>Planned improvements</h2>
         </div>
 
-
-
-        <p>
-          Processed frames are streamed over WiFi to a Python server running
-          on a host PC, using the ESP32's built-in WiFi capabilities.
-          This allowed real-time visual debugging without adding display hardware
-          to the constrained embedded platform. Streaming should be disabled  to allow for maximum image processing speed.
-        </p>
-
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- DEBUG -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Debugging &amp; Challenges</h2>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Object Centroid Accuracy</h3>
-          <p>
-            Initial centroid calculations were significantly inaccurate due to gaps
-            in the edge detection output causing fragmented contours. This was resolved
-            after systematic review and parameter tuning of the image processing pipeline.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Edge Detection Sensitivity</h3>
-          <p>
-            Threshold tuning proved difficult due to lighting variation and sensor
-            noise. The issue is minimized in constant-brightness environments but
-            remains an open problem. adaptive thresholding is a planned future improvement.
-          </p>
-        </div>
-
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PERFORMANCE -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Performance Summary</h2>
-      </div>
-
-      <div class="card">
-
-        <table>
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Resolution</td><td>160 × 120 (QQVGA)</td></tr>
-            <tr><td>Pixel Format</td><td>Grayscale</td></tr>
-            <tr><td>Processing Method</td><td>Sobel Edge Detection + Segmentation</td></tr>
-            <tr><td>RTOS</td><td>FreeRTOS (dual-core task split)</td></tr>
-            <tr><td>Streaming</td><td>WiFi → Python host server</td></tr>
-          </tbody>
-        </table>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FUTURE -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Planned Improvements</h2>
-      </div>
-
-      <div class="card">
-
-        <ul>
+        <ul class="plain-list">
           <li>Connected-component labeling for cleaner object segmentation</li>
           <li>Bounding box and centroid extraction for multi-object scenes</li>
           <li>Multi-object tracking with persistent IDs</li>
@@ -308,30 +303,25 @@
         </ul>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- CLOSING -->
+    <section id="source">
+      <div class="container">
 
-  <!-- RESOURCES -->
-  <section>
-    <div class="container">
-
-      <div class="section-title">
-        <h2>Resources</h2>
-      </div>
-
-      <div class="card">
         <div class="resource-links">
-          <a href="https://github.com/SohumNigam/ELEGOO-ESP32-Camera">GitHub Repository</a>
+          <a href="https://github.com/SohumNigam/ELEGOO-ESP32-Camera">GitHub repository</a>
+          <a href="../index.html#projects">More projects</a>
         </div>
-      </div>
 
-    </div>
-  </section>
+      </div>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
-    <p>Embedded computer vision project — educational and experimental use.</p>
+    <p>Embedded computer vision project for educational and experimental use.</p>
   </footer>
 
 </body>

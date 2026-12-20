@@ -1,338 +1,296 @@
-<!-- Onedrive/desktop/webdev/portfolio -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-  <meta name="google-site-verification" content="jWj6X-SL1wghwxLdgQ_2Kx37exApe-FmsOa8cBmeYo4" />
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sohum Nigam — Engineering Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+
+  <title>Sohum Nigam · Embedded systems and robotics</title>
+  <meta name="description" content="Portfolio of Sohum Nigam, a high school engineer building embedded systems, robotics, and active control projects.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Scroll-reveal gate: the hidden start state only exists when the animation can play.
+       No JS, no IntersectionObserver, or reduced motion: everything is simply visible. -->
+  <script>
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js");
+    }
+  </script>
 </head>
 
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#research">Research</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="grid-bg" aria-hidden="true"></div>
 
-  <!-- HERO -->
-  <section id="home" class="hero show">
-    <div class="hero-content">
+  <a class="skip" href="#main">Skip to content</a>
 
-      <div class="hero-tag">
-        EMBEDDED SYSTEMS · ROBOTICS · ACTIVE CONTROL
-      </div>
+  <!-- SIDE RAIL -->
+  <header class="rail">
 
-      <h1>Sohum Nigam</h1>
+    <div class="rail__top">
+      <a class="rail__name" href="#top">Sohum Nigam</a>
+      <p class="rail__role">Embedded systems, robotics, active control</p>
 
-      <h2>
-        Building systems where <span>software meets hardware</span>
-      </h2>
+      <nav class="rail__nav" aria-label="Primary">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
 
-      <p class="hero-sub">
-        High school engineer designing embedded firmware, biomedical electronics,
-        and autonomous robots investigating how intelligent systems
-        interact with the physical world.
+    <div class="rail__links">
+      <a href="https://github.com/SohumNigam">GitHub</a>
+      <a href="mailto:sohum.arjit.nigam@gmail.com">Email</a>
+    </div>
+
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero reveal" id="top">
+      <h1>I build systems that <span class="verb">close</span> the loop.</h1>
+
+      <p class="hero__lede">
+        I'm a high school engineer working across embedded firmware, electronics,
+        and physical design, with a focus on active control.
       </p>
 
-      <div class="hero-cta">
-        <a href="#projects" class="cta-btn">View Projects</a>
-        <a href="#contact" class="cta-btn cta-btn--outline">Get in Touch</a>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">See projects</a>
+        <a class="btn" href="mailto:sohum.arjit.nigam@gmail.com">Email me</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section--first reveal" id="projects">
+      <h2 class="section__title">Projects</h2>
+
+      <ul class="index">
+
+        <li>
+          <a class="row" href="projects/esp32-cam.html">
+            <div class="row__thumb">
+              <img src="assets/Images/ESP32_CAM_Hero.jpg" alt="ESP32-CAM module" loading="lazy" decoding="async">
+            </div>
+            <div class="row__body">
+              <h3>ESP32-CAM Object Tracking</h3>
+              <p>
+                On-device computer vision under tight memory limits: grayscale 160×120
+                frames, Sobel-style edge detection, and segmentation, streamed over WiFi
+                for debugging.
+              </p>
+              <p class="row__stack">ESP32 · FreeRTOS · Embedded C</p>
+            </div>
+            <p class="row__status">
+              <span>Potential future updates</span>
+              <span>Started Dec 2025</span>
+            </p>
+          </a>
+        </li>
+
+        <li>
+          <a class="row" href="projects/SinglAXS-robotics.html">
+            <div class="row__thumb">
+              <img src="assets/Images/SinglAXS_Hero.png" alt="SinglAXS quadruped robot" loading="lazy" decoding="async">
+            </div>
+            <div class="row__body">
+              <h3>SinglAXS Quadruped</h3>
+              <p>
+                A four-legged robot with one degree of freedom per leg, built to see how
+                much stable walking a deliberately constrained design can achieve.
+              </p>
+              <p class="row__stack">ESP32-WROVER · FreeRTOS · 3D printing</p>
+            </div>
+            <p class="row__status">
+              <span>Summer 2025</span>
+            </p>
+          </a>
+        </li>
+
+        <li>
+          <a class="row" href="projects/stability_bot_MK1.html">
+            <div class="row__thumb">
+              <img src="assets/Images/Liquorice_MK1_Hero.png" alt="Liquorice MK1 robot" loading="lazy" decoding="async">
+            </div>
+            <div class="row__body">
+              <h3>Liquorice MK1</h3>
+              <p>
+                An inverted pendulum robot that uses an LQR control algorithm to balance itself on two wheels.
+              </p>
+              <p class="row__stack">ESP32-WROVER · Control theory · Physics</p>
+            </div>
+            <p class="row__status">
+              <span>Summer 2026</span>
+            </p>
+          </a>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section reveal" id="about">
+      <h2 class="section__title">About</h2>
+
+      <div class="about__text">
+        <p>
+          My name is Sohum, a high school student engineer focused on embedded systems,
+          robotics, and research-driven investigation. I enjoy building active control
+          systems that integrate software, electronics, and physical design.
+        </p>
+        <p>
+          I'm particularly interested in projects that combine multiple engineering
+          disciplines to actively achieve a goal or solve a problem.
+        </p>
       </div>
 
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-
-    <div class="section-header">
-      <div class="section-label">BACKGROUND</div>
-      <h2>About</h2>
-    </div>
-
-    <div class="about-grid">
-
-      <div class="panel">
-
-       
-        <img src="assets/Images/about.png" alt="Sohum Nigam" class="about-photo">
-
-        <p>
-          I'm Sohum, a high school engineer based in British Columbia. My work sits at the intersection
-          of embedded firmware, electronics, and physical systems. I'm drawn to problems where
-          all three have to work together perfectly.
-        </p>
-
-        <p>
-          What started with curiosity about how robots move led me to build a minimal-DOF quadruped.
-          Asking how bioelectrical signals could be better controlled led me to a research investigation
-          into closed-loop TENS stimulation. I build to understand, and I document everything along the way.
-        </p>
-
-        <p>
-        </p>
-
-        <div class="skills">
-          <div class="skill">C / Embedded C</div>
-          <div class="skill">C++</div>
-          <div class="skill">Python</div>
-          <div class="skill">STM32</div>
-          <div class="skill">ESP32</div>
-          <div class="skill">OpenCV</div>
-          <div class="skill">PCB Design</div>
-          <div class="skill">FreeRTOS</div>
-          <div class="skill">Control Systems</div>
-          <div class="skill">KiCad</div>
+      <dl class="facts">
+        <div>
+          <dt>Languages</dt>
+          <dd>C++, Python</dd>
         </div>
+        <div>
+          <dt>Platforms</dt>
+          <dd>STM32, ESP32</dd>
+        </div>
+        <div>
+          <dt>Methods and tools</dt>
+          <dd>OpenCV, PCB design, control systems</dd>
+        </div>
+        <div>
+          <dt>Focus areas</dt>
+          <dd>
+            Embedded firmware, robotics, computer vision, biomedical electronics,
+            real-time control algorithms, hardware prototyping
+          </dd>
+        </div>
+      </dl>
+    </section>
 
+    <!-- RESEARCH -->
+    <section class="section reveal" id="research">
+      <h2 class="section__title">Research</h2>
+
+      <ul class="papers">
+
+        <li>
+          <h3>
+            Novel Feedback Stabilized Framework in Transcutaneous Electrical Nerve
+            Stimulation for Clinically Stable Chronic Pain Relief
+          </h3>
+          <p class="papers__meta">Independent study, in development</p>
+          <a class="link" href="assets/Documents/STM_TENS_research_proposal.pdf" target="_blank" rel="noopener">Read the research proposal (PDF)</a>
+        </li>
+
+        <li>
+          <h3>
+            Engineering Community: Reframing Urban Infrastructure as a System for
+            Social Interaction
+          </h3>
+          <p class="papers__meta">Academic research</p>
+          <a class="link" href="assets/Documents/UrbanCommunity_Paper.pdf" target="_blank" rel="noopener">Read the research paper (PDF)</a>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="bench reveal" id="contact">
+      <h2>Let's work together.</h2>
+      <p>Need something built?</p>
+
+      <div class="bench__actions">
+        <a class="bench__mail" href="mailto:sohum.arjit.nigam@gmail.com">sohum.arjit.nigam@gmail.com</a>
+        <a class="btn" href="https://github.com/SohumNigam">GitHub</a>
       </div>
+    </section>
 
-      <div class="panel">
+    <footer class="reveal">
+      © 2026 Sohum Nigam · Engineering portfolio
+    </footer>
 
-        <h3>Focus Areas</h3>
+  </main>
 
-        <p>
-          My projects span a few intersecting domains, each informing the others:
-        </p>
-
-        <div class="focus-list">
-          <div class="focus-item">
-            <span class="focus-icon">⚙</span>
-            <div>
-              <strong>Embedded Firmware</strong>
-              <p>Real-time systems, RTOS task management, hardware abstraction</p>
-            </div>
-          </div>
-          <div class="focus-item">
-            <span class="focus-icon">🤖</span>
-            <div>
-              <strong>Robotics</strong>
-              <p>Gait design, servo coordination, locomotion mechanics</p>
-            </div>
-          </div>
-          <div class="focus-item">
-            <span class="focus-icon">👁</span>
-            <div>
-              <strong>Computer Vision</strong>
-              <p>Edge detection, object segmentation, embedded CV pipelines</p>
-            </div>
-          </div>
-          <div class="focus-item">
-            <span class="focus-icon">⚕</span>
-            <div>
-              <strong>Biomedical Electronics</strong>
-              <p>Stimulation systems, analog sensing, feedback control</p>
-            </div>
-          </div>
-          <div class="focus-item">
-            <span class="focus-icon">🔌</span>
-            <div>
-              <strong>PCB Design</strong>
-              <p>Schematic capture, layout, analog/digital co-design</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-
-    <div class="section-header">
-      <div class="section-label">FEATURED WORK</div>
-      <h2>Projects</h2>
-    </div>
-
-    <div class="grid">
-
-      <a class="card" href="projects/esp32-cam.html">
-        <div class="card-image">
-          <img src="assets/Images/ESP32_CAM_Hero.jpg" alt="ESP32-CAM Object Tracking">
-        </div>
-        <div class="card-content">
-          <div class="card-status card-status--done">Completed</div>
-          <h3>ESP32-CAM Object Tracking</h3>
-          <p>
-            Hardware-constrained embedded computer vision pipeline for
-            real-time object detection and tracking using Sobel edge detection
-            on a resource-limited MCU.
-          </p>
-          <div class="tag">ESP32 · Computer Vision · Embedded Systems</div>
-        </div>
-      </a>
-
-      <a class="card" href="projects/SinglAXS-robotics.html">
-        <div class="card-image">
-          <img src="assets/Images/SinglAXS_Hero.png" alt="SinglAXS Quadruped">
-        </div>
-        <div class="card-content">
-          <div class="card-status card-status--done">Completed</div>
-          <h3>SinglAXS Robotics System</h3>
-          <p>
-            Four-legged robotic platform exploring gait stability and servo
-            coordination with intentionally minimal 1 degree of freedom
-            per leg design.
-          </p>
-          <div class="tag">Robotics · Remote Control · Mechanics</div>
-        </div>
-      </a>
-
-      <a class="card" href="projects/stm32-tens.html">
-        <div class="card-image card-image--placeholder">
-          <div class="card-wip">
-            <span>🔬</span>
-            <p>In Development</p>
-          </div>
-        </div>
-        <div class="card-content">
-          <div class="card-status card-status--wip">In Development</div>
-          <h3>STM32 Closed-Loop TENS Device</h3>
-          <p>
-            Research-driven biomedical system using real-time feedback control
-            to stabilize TENS stimulation output against skin-electrode impedance
-            variability.
-          </p>
-          <div class="tag">STM32 · Biomedical · Control Algorithms</div>
-        </div>
-      </a>
-
-      <a class="card" href="projects/stability_bot_MK1.html">
-        <div class="card-image card-image--placeholder">
-          <div class="card-wip">
-            <span>🔬</span>
-            <p>In Development</p>
-          </div>
-        </div>
-        <div class="card-content">
-          <div class="card-status card-status--wip">In Development</div>
-          <h3>Automated Stability Bot MK1</h3>
-          <p>
-            My take on the classic inverted pendulum problem using PID control to remain in a stable upright equilibrium.
-          </p>
-          <div class="tag">ESP32 · Robotics · Control Algorithms</div>
-        </div>
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- RESEARCH -->
-  <section id="research">
-
-    <div class="section-header">
-      <div class="section-label">INVESTIGATION</div>
-      <h2>Research</h2>
-    </div>
-
-    <div class="stack">
-
-      <div class="panel research-panel">
-        <div class="research-badge">Active Study</div>
-        <h3>Novel Feedback-Stabilized Framework in TENS for Chronic Pain Relief</h3>
-        <p>
-          An independent research investigation into why conventional TENS therapy produces
-          inconsistent results and whether closed-loop current regulation can solve it.
-          This work directly drives the STM32 TENS hardware project.
-        </p>
-        <a href="assets/Documents/STM_TENS_research_proposal.pdf" target="_blank" class="pdf-link">
-          Research Proposal ↗
-        </a>
-      </div>
-
-      <div class="panel">
-        <div class="research-badge research-badge--complete">Complete</div>
-        <h3>Engineering Community: Reframing Urban Infrastructure as a System for Social Interaction</h3>
-        <p>
-          An academic investigation into how the design of urban infrastructure shapes
-          the social fabric of communities.
-        </p>
-        <a href="assets/Documents/UrbanCommunity_Paper.pdf" target="_blank" class="pdf-link">
-          Research Paper ↗
-        </a>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-
-    <div class="section-header">
-      <div class="section-label">LET'S BUILD SOMETHING</div>
-      <h2>Get in Touch</h2>
-    </div>
-
-    <p class="contact-sub">
-      Whether you're an admissions team, a potential collaborator,
-      or someone with a project that needs building, I'd love to hear from you.
-    </p>
-
-    <div class="contact-links">
-      <a href="mailto:sohum.arjit.nigam@gmail.com">
-        📧 Email Me
-      </a>
-      <a href="https://github.com/SohumNigam" target="_blank">
-        GitHub
-      </a>
-    </div>
-
-  </section>
-
-  <footer>
-    <p>Sohum Nigam · Engineering Portfolio · 2026</p>
-  </footer>
-
+  <!-- Parallax for the background grid. Decorative only: the page works without it. -->
   <script>
-  const sections = document.querySelectorAll("section");
-  const navLinks = document.querySelectorAll("nav a");
+    (function () {
+      var layer = document.querySelector(".grid-bg");
+      if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
+      var FACTOR = 0.4;
+      var period = 32;
+      var ticking = false;
 
-      // Reveal section
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
+      function measure() {
+        var size = parseFloat(getComputedStyle(layer).backgroundSize);
+        if (size > 0) period = size;
       }
 
-      // Update navbar
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
+      function update() {
+        ticking = false;
+        var y = (window.scrollY * FACTOR) % period;
+        layer.style.transform = "translate3d(0," + (-y) + "px,0)";
+      }
 
-        navLinks.forEach(link => {
-          link.classList.remove("nav-active");
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
 
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("nav-active");
-          }
+      measure();
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", function () { measure(); onScroll(); });
+    })();
+  </script>
+
+  <!-- Scroll reveal: each .reveal card (hero, sections, contact band, footer) curls down like a
+       sheet of paper and settles flat the first time it scrolls into view. Cards that arrive
+       together are staggered. Nothing inside a card moves.
+       Only runs when the head script added the "js" class. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains("js")) return;
+
+      try {
+        var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
+        // alternate the drift direction so neighbouring sheets don't all swing the same way
+        els.forEach(function (el, i) {
+          el.style.setProperty("--dir", i % 2 ? -1 : 1);
         });
+
+        var io = new IntersectionObserver(function (entries) {
+          var step = 0;
+          entries
+            .filter(function (e) { return e.isIntersecting; })
+            .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })
+            .forEach(function (e) {
+              e.target.style.setProperty("--delay", Math.min(step, 3) * 140 + "ms");
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+              step += 1;
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+
+        els.forEach(function (el) { io.observe(el); });
+      } catch (err) {
+        // never leave content hidden if something goes wrong
+        root.classList.remove("js");
       }
-
-    });
-  }, {
-    threshold: 0.15,
-    rootMargin: "0px 0px -35% 0px"
-  });
-
-  sections.forEach(section => observer.observe(section));
-</script>
-
+    })();
+  </script>
 
 </body>
 </html>
